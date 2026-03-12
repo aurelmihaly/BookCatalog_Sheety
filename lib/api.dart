@@ -1,17 +1,16 @@
-import 'dart:convert';
-import 'package:http/http.dart' as http;
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'book.dart';
 
 Future<List<Book>> fetchBooks() async {
+  // TODO: Update collection name to match your Firestore structure.
+  const collectionName = "yourCollection";
 
-  final response = await http.get(
-    Uri.parse("https://api.sheety.co/83b1d8209e27d3e956f506fd4515ecae/mojeTabulkaKnihovny/list1")
-  );
+  final snapshot =
+      await FirebaseFirestore.instance.collection(collectionName).get();
 
-  print(response.body);
-  final data = jsonDecode(response.body);
+  print("Firestore: fetched ${snapshot.docs.length} docs from $collectionName");
 
-  List booksJson = data["list1"];
-
-  return booksJson.map((e) => Book.fromJson(e)).toList();
+  return snapshot.docs
+      .map((doc) => Book.fromJson(doc.data()))
+      .toList();
 }

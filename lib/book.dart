@@ -11,9 +11,9 @@ class Book {
 
   factory Book.fromJson(Map<String, dynamic> json) {
     return Book(
-      title: json["názevDíla"]?.toString() ?? "",
-      author: json["jménoAutora"]?.toString() ?? "",
-      description: json["nakladatelství"]?.toString() ?? "",
+      title: json["nazev dila"]?.toString() ?? "",
+      author: json["jmeno autora"]?.toString() ?? "",
+      description: json["nakladatelstvi"]?.toString() ?? "",
     );
   }
 }
